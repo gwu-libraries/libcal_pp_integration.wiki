@@ -49,6 +49,7 @@ The contents of `lcpp.conf` should be similar to:
 ```
 [program:lcpp]
 user=lcpp
+directory=/opt/libcal_pp_integration
 command=/opt/libcal_pp_integration/ENV/bin/python /opt/libcal_pp_integration/app.py --debug
 ```
 
