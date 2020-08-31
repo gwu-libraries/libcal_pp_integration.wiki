@@ -51,19 +51,25 @@ The contents of `lcpp.conf` should be similar to:
 user=lcpp
 directory=/opt/libcal_pp_integration
 command=/opt/libcal_pp_integration/ENV/bin/python /opt/libcal_pp_integration/app.py --debug
+redirect_stderr=true
+redirect_stdout=true
+stdout_logfile=/var/log/lcpp/lcpp_stdout.log
+stderr_logfile=/var/log/lcpp/lcpp_stderr.log
 ```
 
-Make sure `supervisor` reads the new configuration file:
+Create the log folder
+```
+sudo mkdir /var/log/lcpp
+sudo chown -R lcpp:lcpp /var/log/lcpp
+```
 
-```sudo supervisorctl update lcpp```
+Make sure `supervisor` reads the new configuration file, and start lcpp:
+
+```
+sudo supervisorctl update lcpp
+sudo supervisorctl start lcpp
+```
 
 ### Starting and stopping the `lcpp` process with `supervisor`
 
 ```sudo supervisorctl [start/stop/restart] lcpp```
-
-### And where are the logs?
-
-Supervisor should take the error log output from the application and write it to a file located in `/var/log/supervisor/`.
-
-We can improve this configuration if we desire.
-
