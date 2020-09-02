@@ -52,8 +52,6 @@ The contents of `lcpp.conf` should be similar to:
 user=lcpp
 directory=/opt/libcal_pp_integration
 command=/opt/libcal_pp_integration/ENV/bin/python /opt/libcal_pp_integration/app.py --debug
-redirect_stderr=true
-redirect_stdout=true
 stdout_logfile=/var/log/lcpp/lcpp_stdout.log
 stderr_logfile=/var/log/lcpp/lcpp_stderr.log
 ```
