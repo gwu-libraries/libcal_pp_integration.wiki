@@ -34,6 +34,7 @@ Note that until we make this GitHub repository public, you will need to enter yo
 ```
 cd libcal_pp_integration
 virtualenv ENV
+source ENV/bin/activate
 pip install -r requirements.txt
 ```
 
